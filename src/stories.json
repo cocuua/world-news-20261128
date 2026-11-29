@@ -1,0 +1,203 @@
+{
+  "edition": {
+    "dateDisplay": "28 NOVEMBER 2026",
+    "weekday": "SATURDAY",
+    "kicker": "GLOBAL WORLD NEWS ATLAS · ONE DAY IN ONE FRAME",
+    "badge": "WORLD IN BRIEF",
+    "subBadge": "6 CONTINENTS · 8 FRONTS · 15 VERIFIED STORIES"
+  },
+  "mapPins": [
+    {
+      "num": 1,
+      "id": "ukraine",
+      "lon": 36,
+      "lat": 53,
+      "label": "UKRAINE · 1,000+ DRONES",
+      "tone": "crimson",
+      "boxX": 438,
+      "boxY": 16
+    },
+    {
+      "num": 2,
+      "id": "gaza",
+      "lon": 39,
+      "lat": 24,
+      "label": "GAZA MSF · RED SEA HIJACK",
+      "tone": "crimson",
+      "boxX": 300,
+      "boxY": 124
+    },
+    {
+      "num": 3,
+      "id": "southasia",
+      "lon": 73,
+      "lat": 32,
+      "label": "AFGHAN BLAST · DELHI PM201",
+      "tone": "amber",
+      "boxX": 672,
+      "boxY": 44
+    },
+    {
+      "num": 4,
+      "id": "taiwan",
+      "lon": 121,
+      "lat": 24,
+      "label": "TAIWAN POLLS · MYANMAR",
+      "tone": "amber",
+      "boxX": 780,
+      "boxY": 128
+    },
+    {
+      "num": 5,
+      "id": "cptpp",
+      "lon": 106,
+      "lat": 21,
+      "label": "CPTPP HANOI · JAPAN HUB",
+      "tone": "teal",
+      "boxX": 626,
+      "boxY": 182
+    },
+    {
+      "num": 6,
+      "id": "victoria",
+      "lon": 145,
+      "lat": -37,
+      "label": "AUSTRALIA · VICTORIA FLIP",
+      "tone": "amber",
+      "boxX": 644,
+      "boxY": 242
+    },
+    {
+      "num": 7,
+      "id": "falklands",
+      "lon": -59,
+      "lat": -51,
+      "label": "ITLOS 18–3 · FALKLANDS OIL",
+      "tone": "teal",
+      "boxX": 356,
+      "boxY": 254
+    },
+    {
+      "num": 8,
+      "id": "uganda",
+      "lon": 32,
+      "lat": 1,
+      "label": "UGANDA · 1ST mRNA EBOLA",
+      "tone": "teal",
+      "boxX": 344,
+      "boxY": 186
+    }
+  ],
+  "secondaryPins": [
+    {
+      "lon": -9,
+      "lat": 39,
+      "label": "LISBON PROTESTS",
+      "boxX": 320,
+      "boxY": 72
+    },
+    {
+      "lon": -80,
+      "lat": 26,
+      "label": "FLORIDA JET CRASH",
+      "boxX": 104,
+      "boxY": 116
+    },
+    {
+      "lon": -65,
+      "lat": -17,
+      "label": "BOLIVIA EL NIÑO",
+      "boxX": 148,
+      "boxY": 202
+    },
+    {
+      "lon": 135,
+      "lat": 35,
+      "label": "KOBE SILICON PAINT",
+      "boxX": 844,
+      "boxY": 86
+    }
+  ],
+  "cards": [
+    {
+      "num": "01",
+      "id": "ukraine",
+      "region": "EUROPE · WAR",
+      "metric": "1,000+ DRONES",
+      "accent": "#C83728",
+      "title": "Moscow Claims 1,000+ Drones Downed; Grid Strikes",
+      "summary": "Russia hits Ukraine energy sites overnight; Lisbon police clear housing camps (13 arrested).",
+      "keywords": "MOSCOW · ENERGY GRID · LISBON"
+    },
+    {
+      "num": "02",
+      "id": "gaza",
+      "region": "MIDDLE EAST",
+      "metric": "MSF · HIJACK",
+      "accent": "#C83728",
+      "title": "Gaza Strike Kills 2 MSF Guards; Ship Seized off Yemen",
+      "summary": "MSF condemns Gaza City clinic strike; Somali gunmen hijack MV Marsa Virgo off Balhaf.",
+      "keywords": "GAZA CITY · RED SEA · MARSA VIRGO"
+    },
+    {
+      "num": "03",
+      "id": "southasia",
+      "region": "SOUTH ASIA",
+      "metric": "10 DEAD · PM 201",
+      "accent": "#D4881C",
+      "title": "Afghan School Blast Hurts 110; Delhi Smog Curbs",
+      "summary": "Mining depot blast near Asadabad school kills 10; Delhi doubles parking fees as PM2.5 hits 201.",
+      "keywords": "KUNAR · ASADABAD · DELHI SMOG"
+    },
+    {
+      "num": "04",
+      "id": "taiwan",
+      "region": "EAST ASIA",
+      "metric": "10 SEATS (2×)",
+      "accent": "#D4881C",
+      "title": "Taiwan DPP Doubles Local Seats; KMT Holds Taipei",
+      "summary": "Ruling DPP wins 10 cities & counties in 9-in-1 polls; Myanmar 3-day airstrikes kill 60+.",
+      "keywords": "TAIWAN 9-IN-1 · TAIPEI · MYANMAR"
+    },
+    {
+      "num": "05",
+      "id": "cptpp",
+      "region": "ASIA-PACIFIC",
+      "metric": "CPTPP +3",
+      "accent": "#1D6E68",
+      "title": "CPTPP Picks Japan Hub, Opens Entry Talks for 3",
+      "summary": "Hanoi ministerial backs Tokyo office for 2027 and accession talks with Indonesia, Philippines & UAE.",
+      "keywords": "HANOI · TOKYO HUB · TRADE PACT"
+    },
+    {
+      "num": "06",
+      "id": "victoria",
+      "region": "OCEANIA",
+      "metric": "12-YR SHIFT",
+      "accent": "#D4881C",
+      "title": "Victoria Landslide Ends 12 Years of Labor Rule",
+      "summary": "Liberal leader Jess Wilson, 36, sweeps Australian state vote to become youngest premier.",
+      "keywords": "MELBOURNE · JESS WILSON · VOTE"
+    },
+    {
+      "num": "07",
+      "id": "falklands",
+      "region": "AMERICAS · LAW",
+      "metric": "ITLOS 18–3",
+      "accent": "#1D6E68",
+      "title": "UN Sea Court Rejects Falklands Oil Halt; El Niño",
+      "summary": "ITLOS backs Sea Lion oil project (18–3); Bolivia declares El Niño emergency; Florida jet kills 9.",
+      "keywords": "SEA LION OIL · BOLIVIA · FLORIDA"
+    },
+    {
+      "num": "08",
+      "id": "uganda",
+      "region": "AFRICA · SCI",
+      "metric": "1ST mRNA",
+      "accent": "#1D6E68",
+      "title": "Uganda Launches Africa's First mRNA Ebola Trial",
+      "summary": "UVRI begins Phase I Bundibugyo Ebola trial; Japan's Kobe Univ. unveils pigment-free silicon paint.",
+      "keywords": "UVRI EBOLA · mRNA-1469 · KOBE"
+    }
+  ]
+}

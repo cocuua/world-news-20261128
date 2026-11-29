@@ -1,0 +1,6 @@
+out/
+preview/
+*.tar.gz
+*.tmp
+.DS_Store
+Thumbs.db
