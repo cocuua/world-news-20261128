@@ -34,28 +34,28 @@
       "lat": 32,
       "label": "AFGHAN BLAST · DELHI PM201",
       "tone": "amber",
-      "boxX": 672,
-      "boxY": 44
+      "boxX": 606,
+      "boxY": 28
     },
     {
       "num": 4,
       "id": "taiwan",
       "lon": 121,
       "lat": 24,
-      "label": "TAIWAN POLLS · MYANMAR",
+      "label": "TAIWAN · 9-IN-1 POLLS",
       "tone": "amber",
-      "boxX": 780,
-      "boxY": 128
+      "boxX": 790,
+      "boxY": 148
     },
     {
       "num": 5,
       "id": "cptpp",
-      "lon": 106,
-      "lat": 21,
-      "label": "CPTPP HANOI · JAPAN HUB",
+      "lon": 139.7,
+      "lat": 35.7,
+      "label": "JAPAN · CPTPP HUB (+3)",
       "tone": "teal",
-      "boxX": 626,
-      "boxY": 182
+      "boxX": 786,
+      "boxY": 60
     },
     {
       "num": 6,
@@ -111,11 +111,11 @@
       "boxY": 202
     },
     {
-      "lon": 135,
-      "lat": 35,
-      "label": "KOBE SILICON PAINT",
-      "boxX": 844,
-      "boxY": 86
+      "lon": 96,
+      "lat": 20,
+      "label": "MYANMAR AIRSTRIKES",
+      "boxX": 622,
+      "boxY": 188
     }
   ],
   "cards": [

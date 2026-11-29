@@ -141,13 +141,14 @@ export function buildWorldMapSvg(mapPins, secondaryPins) {
       `<path d="${polyPath(poly)}" fill="#E7D7B7" stroke="#9B8762" stroke-width="1" stroke-linejoin="round" />`,
   ).join('\n');
 
-  // Subtle trade/conflict arcs connecting key story hubs (CPTPP Hanoi-Tokyo, Red Sea-Gulf)
-  const [hx, hy] = project(106, 21);
-  const [tx, ty] = project(139, 36);
+  // Subtle trade/conflict arcs connecting key story hubs (CPTPP Hanoi->Tokyo, Kyiv->Moscow)
+  const [hx, hy] = project(105.8, 21.0);
+  const [tx, ty] = project(139.7, 35.7);
   const [kx, ky] = project(30.5, 50.4);
   const [mx, my] = project(37.6, 55.7);
   const arcsSvg = `
-    <path d="M${hx},${hy} Q${(hx + tx) / 2 - 8},${Math.min(hy, ty) - 18} ${tx},${ty}" fill="none" stroke="#36B5AA" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.85" />
+    <path d="M${hx},${hy} Q${(hx + tx) / 2 - 6},${Math.min(hy, ty) - 16} ${tx},${ty}" fill="none" stroke="#36B5AA" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.9" />
+    <circle cx="${hx}" cy="${hy}" r="3" fill="#36B5AA" stroke="#0C1B2E" stroke-width="1" />
     <path d="M${kx},${ky} Q${(kx + mx) / 2},${Math.min(ky, my) - 14} ${mx},${my}" fill="none" stroke="#FF6A5B" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.9" />
   `;
 
