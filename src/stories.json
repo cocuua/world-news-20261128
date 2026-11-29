@@ -14,23 +14,20 @@
         "tag": "UKRAINE–RUSSIA",
         "metric": "1,000+ DRONES",
         "accent": "#C83728",
-        "headline": "Moscow Claims 1,000+ Drones Downed; Grid Strikes",
-        "note": "Russia hits Ukraine energy sites overnight"
+        "headline": "Moscow Claims 1,000+ Drones Downed; Grid Strikes"
       },
       {
         "tag": "GAZA CITY",
         "metric": "MSF CLINIC",
         "accent": "#C83728",
-        "headline": "Drone Strike Kills 2 MSF Security Guards",
-        "note": "Doctors Without Borders condemns clinic attack"
+        "headline": "Israeli Drone Strike Kills 2 MSF Clinic Guards"
       },
       {
         "tag": "RED SEA · YEMEN",
         "metric": "SHIP HIJACKED",
         "accent": "#E5A436",
         "darkText": true,
-        "headline": "Somali Pirates Seize MV Marsa Virgo",
-        "note": "UAE-owned ship boarded off Balhaf; crew safe"
+        "headline": "Somali Pirates Seize MV Marsa Virgo off Balhaf"
       }
     ]
   },
@@ -38,79 +35,87 @@
     {
       "id": "apac",
       "image": "assets/mid-apac.jpg",
-      "objPos": "center 45%",
+      "objPos": "center 44%",
       "accent": "#E5A436",
       "badges": [
-        { "label": "OCEANIA · 12-YR FLIP", "bg": "#C83728" },
+        { "label": "AUSTRALIA · 12-YR FLIP", "bg": "#C83728" },
         { "label": "TAIWAN · DPP 2×", "bg": "#E5A436", "dark": true },
-        { "label": "CPTPP · JAPAN HUB", "bg": "#1D6E68" }
+        { "label": "CPTPP · TOKYO HUB", "bg": "#1D6E68" }
       ],
-      "title": "Victoria Ends 12-Yr Labor Rule; Taiwan DPP Doubles Seats; CPTPP Picks Japan",
-      "summary": "Jess Wilson, 36, wins Victoria; DPP takes 10 local seats (KMT holds Taipei); Hanoi sets 2027 Tokyo hub & talks with Indonesia, Philippines & UAE."
+      "bullets": [
+        {
+          "dot": "#C83728",
+          "lead": "Victoria Landslide:",
+          "text": "Jess Wilson, 36, ends 12-yr Labor rule"
+        },
+        {
+          "dot": "#1D6E68",
+          "lead": "East Asia:",
+          "text": "Taiwan DPP doubles seats (10); CPTPP picks Japan"
+        }
+      ]
     },
     {
       "id": "global",
       "image": "assets/mid-global.jpg",
-      "objPos": "center 46%",
+      "objPos": "center 45%",
       "accent": "#1D6E68",
       "badges": [
         { "label": "SOUTH ATLANTIC · ITLOS 18–3", "bg": "#1D6E68" },
-        { "label": "AFRICA · 1ST mRNA EBOLA", "bg": "#E5A436", "dark": true }
+        { "label": "UGANDA · 1ST mRNA EBOLA", "bg": "#E5A436", "dark": true }
       ],
-      "title": "UN Sea Court Backs Falklands Oil (18–3); Uganda Starts Africa's 1st mRNA Trial",
-      "summary": "ITLOS rejects Argentina's Sea Lion oil halt 18–3; Uganda's UVRI launches Africa's first Phase I mRNA vaccine trial targeting the Bundibugyo Ebola strain."
+      "bullets": [
+        {
+          "dot": "#1D6E68",
+          "lead": "UN Sea Court (18–3):",
+          "text": "Rejects Argentina bid to halt Falklands oil"
+        },
+        {
+          "dot": "#E5A436",
+          "lead": "Africa Science:",
+          "text": "Uganda starts continent's 1st mRNA Ebola trial"
+        }
+      ]
     }
   ],
   "briefCards": [
     {
-      "region": "AFGHANISTAN · DISASTER",
+      "region": "AFGHANISTAN",
       "metric": "10 DEAD · 110 HURT",
       "accent": "#C83728",
-      "title": "School Blast Near Kunar Explosives Depot",
-      "summary": "Blast at an adjacent mining depot in Asadabad kills 10, mostly children, and wounds 110.",
-      "keywords": "ASADABAD · KUNAR · SAFETY"
+      "title": "Kunar School Blast Near Mining Depot Wounds 110"
     },
     {
-      "region": "INDIA · ENVIRONMENT",
+      "region": "INDIA · DELHI",
       "metric": "PM2.5 · 201",
       "accent": "#E5A436",
       "darkText": true,
-      "title": "Delhi Enforces Emergency Smog Curbs",
-      "summary": "Capital doubles parking fees, restricts high-emission vehicles and halts building works.",
-      "keywords": "DELHI SMOG · AIR CURBS"
+      "title": "Delhi Doubles Parking Fees & Halts Works in Smog"
     },
     {
-      "region": "MYANMAR · CONFLICT",
+      "region": "MYANMAR",
       "metric": "60+ KILLED",
       "accent": "#C83728",
-      "title": "Military Airstrikes Hit Three Regions",
-      "summary": "Opposition & witnesses report four junta strikes across Shan, Rakhine & Magway over 3 days.",
-      "keywords": "SHAN · RAKHINE · MAGWAY"
+      "title": "Military Airstrikes Across 3 Regions Kill Over 60"
     },
     {
-      "region": "EUROPE · UNREST",
+      "region": "PORTUGAL",
       "metric": "13 ARRESTED",
       "accent": "#E5A436",
       "darkText": true,
-      "title": "Portugal Police Clear Housing Camps",
-      "summary": "Riot police dismantle Rossio Square & Porto protest camps, injuring over 40 police & protesters.",
-      "keywords": "LISBON · PORTO · HOUSING"
+      "title": "Lisbon & Porto Police Clear Housing Camps; 40+ Hurt"
     },
     {
-      "region": "AMERICAS · CLIMATE",
+      "region": "AMERICAS",
       "metric": "EL NIÑO · 9 DEAD",
       "accent": "#1D6E68",
-      "title": "Bolivia El Niño Alert; Florida Jet Crash",
-      "summary": "President Paz declares national emergency for super El Niño; Learjet 60 crash in Florida kills 9.",
-      "keywords": "BOLIVIA · FLORIDA · LEARJET"
+      "title": "Bolivia El Niño Emergency; Florida Learjet Kills 9"
     },
     {
       "region": "JAPAN · SCIENCE",
       "metric": "ZERO PIGMENT",
       "accent": "#1D6E68",
-      "title": "Kobe Univ. Unveils Silicon-Sphere Paint",
-      "summary": "Microscopic silicon spheres create glossy, ultralight structural colors that never fade.",
-      "keywords": "KOBE UNIV. · MATERIALS"
+      "title": "Kobe Univ. Unveils Fade-Free Silicon-Sphere Paint"
     }
   ]
 }

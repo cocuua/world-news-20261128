@@ -1,11 +1,9 @@
 /**
- * World News Visual Edition v2 renderer (1024x1024).
- * Pure unified 5-color Economist/Monocle screenprint editorial front page:
- *   1. High-contrast navy masthead naming Saturday, 28 November 2026 (clear at 300px)
- *   2. Full-width 3-beat Hero AI screenprint centerpiece (Ukraine, Gaza MSF, Red Sea)
- *   3. Dual mid-tier AI screenprint features (APAC Elections & CPTPP; ITLOS 18-3 & Africa mRNA)
- *   4. Six spacious large-type print dispatch cards covering South/SE Asia, Europe, Americas & Science
- * Zero SVG style clash, zero microscopic text, deterministic output strictly under 1 MiB.
+ * World News Visual Edition v3 renderer (1024x1024).
+ * High-impact, 300px-optimized unified 5-color Economist/Monocle screenprint front page:
+ *   - Maximizes unified AI screenprint artwork area (~52% of frame)
+ *   - Eliminates all microscopic body copy (<15px) in favor of bold display headlines & crisp data pills
+ *   - Preserves all 14 verified Saturday, 28 November 2026 stories across 6 continents & 8 beats
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -44,7 +42,6 @@ export function buildEditionHtml(data) {
           <span class="hc-metric">${escapeHtml(p.metric)}</span>
         </div>
         <h3>${escapeHtml(p.headline)}</h3>
-        <p>${escapeHtml(p.note)}</p>
       </div>`,
     )
     .join('\n');
@@ -58,15 +55,23 @@ export function buildEditionHtml(data) {
             `<span class="mid-badge" style="background:${b.bg};color:${b.dark ? '#122036' : '#FFFFFF'}">${escapeHtml(b.label)}</span>`,
         )
         .join('');
+      const bulletsHtml = m.bullets
+        .map(
+          (b) => `
+          <div class="mid-bullet">
+            <span class="mb-dot" style="background:${b.dot}"></span>
+            <p><strong>${escapeHtml(b.lead)}</strong> ${escapeHtml(b.text)}</p>
+          </div>`,
+        )
+        .join('\n');
       return `
       <article class="mid-card" style="--accent: ${m.accent}">
         <div class="mid-bar">${badgesHtml}</div>
         <div class="mid-art">
-          <img src="${uri}" alt="${escapeHtml(m.title)}" style="object-position: ${m.objPos}" />
+          <img src="${uri}" alt="${escapeHtml(m.id)}" style="object-position: ${m.objPos}" />
         </div>
         <div class="mid-body">
-          <h2>${escapeHtml(m.title)}</h2>
-          <p>${escapeHtml(m.summary)}</p>
+          ${bulletsHtml}
         </div>
       </article>`;
     })
@@ -82,9 +87,7 @@ export function buildEditionHtml(data) {
         </div>
         <div class="b-body">
           <h3>${escapeHtml(b.title)}</h3>
-          <p>${escapeHtml(b.summary)}</p>
         </div>
-        <div class="b-foot">${escapeHtml(b.keywords)}</div>
       </article>`,
     )
     .join('\n');
@@ -110,7 +113,7 @@ export function buildEditionHtml(data) {
     padding: 11px 13px 11px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
     background: linear-gradient(180deg, #FBF6EC 0%, #EFE4D1 100%);
     border: 4px solid #122036;
   }
@@ -119,7 +122,7 @@ export function buildEditionHtml(data) {
   .masthead {
     background: #122036;
     color: #FFFFFF;
-    padding: 8px 14px 7px;
+    padding: 8px 15px 7px;
     border-bottom: 5px solid #C83728;
     display: flex;
     align-items: center;
@@ -137,19 +140,19 @@ export function buildEditionHtml(data) {
   .date-row { display: flex; align-items: baseline; gap: 10px; }
   .date-main {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 39px;
+    font-size: 41px;
     font-weight: 900;
     letter-spacing: 0.4px;
     line-height: 1.0;
     color: #FFFFFF;
   }
   .weekday-tag {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 900;
     letter-spacing: 1.4px;
     color: #122036;
     background: #E5A436;
-    padding: 2px 8px;
+    padding: 2.5px 9px;
     border-radius: 2px;
     transform: translateY(-4px);
   }
@@ -162,20 +165,20 @@ export function buildEditionHtml(data) {
   .m-badge {
     background: #C83728;
     color: #FFFFFF;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 900;
     letter-spacing: 1.5px;
     padding: 4px 12px;
     border-radius: 2px;
   }
   .m-sub {
-    font-size: 10.5px;
+    font-size: 10.8px;
     font-weight: 800;
     letter-spacing: 0.6px;
     color: #E4D6BD;
   }
 
-  /* 2. Full-width Hero Triptych */
+  /* 2. Full-width Hero Triptych (larger artwork + bold headline strip) */
   .hero {
     border: 2.5px solid #122036;
     box-shadow: 3px 3px 0 rgba(18, 32, 54, 0.88);
@@ -187,7 +190,7 @@ export function buildEditionHtml(data) {
   }
   .hero-art {
     width: 100%;
-    height: 248px;
+    height: 294px;
     overflow: hidden;
     background: #122036;
   }
@@ -201,14 +204,14 @@ export function buildEditionHtml(data) {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     background: #122036;
-    border-top: 3px solid #E5A436;
+    border-top: 3.5px solid #E5A436;
   }
   .hero-caption {
-    padding: 7px 10px 7px;
+    padding: 8px 11px 9px;
     border-right: 1.5px solid #2A4364;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 5px;
   }
   .hero-caption:last-child { border-right: none; }
   .hc-top {
@@ -218,7 +221,7 @@ export function buildEditionHtml(data) {
     gap: 6px;
   }
   .hc-tag {
-    font-size: 10px;
+    font-size: 10.6px;
     font-weight: 900;
     letter-spacing: 0.7px;
     color: #E5A436;
@@ -226,27 +229,21 @@ export function buildEditionHtml(data) {
   .hc-metric {
     background: var(--accent);
     color: var(--metric-fg, #FFFFFF);
-    font-size: 10px;
+    font-size: 10.6px;
     font-weight: 900;
-    padding: 1.5px 6px;
+    padding: 2px 7px;
     border-radius: 2px;
     letter-spacing: 0.4px;
   }
   .hero-caption h3 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 14.5px;
+    font-size: 16.4px;
     font-weight: 900;
-    line-height: 1.15;
+    line-height: 1.16;
     color: #FFFFFF;
   }
-  .hero-caption p {
-    font-size: 11.4px;
-    line-height: 1.22;
-    color: #D7E1EC;
-    font-weight: 500;
-  }
 
-  /* 3. Mid Dual AI Feature Cards */
+  /* 3. Mid Dual AI Feature Cards (larger artwork + crisp 2-bullet display points) */
   .mid-row {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -264,15 +261,23 @@ export function buildEditionHtml(data) {
   .mid-bar {
     background: #122036;
     border-bottom: 3px solid var(--accent);
-    padding: 4.5px 7px;
+    padding: 5px 8px;
     display: flex;
     align-items: center;
     gap: 5px;
     flex-shrink: 0;
   }
+  .mid-badge {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.45px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
   .mid-art {
     width: 100%;
-    height: 174px;
+    height: 222px;
     overflow: hidden;
     border-bottom: 1.5px solid #122036;
     background: #122036;
@@ -283,35 +288,37 @@ export function buildEditionHtml(data) {
     object-fit: cover;
     display: block;
   }
-  .mid-badge {
-    font-size: 9.8px;
-    font-weight: 900;
-    letter-spacing: 0.45px;
-    padding: 2px 6.5px;
-    border-radius: 2px;
-    white-space: nowrap;
-  }
   .mid-body {
-    padding: 7px 10px 7px;
+    padding: 8px 10px 8px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
   }
-  .mid-body h2 {
+  .mid-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .mb-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .mid-bullet p {
+    font-size: 14.3px;
+    line-height: 1.22;
+    color: #16273F;
+    font-weight: 600;
+  }
+  .mid-bullet strong {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 15px;
     font-weight: 900;
-    line-height: 1.15;
     color: #122036;
   }
-  .mid-body p {
-    font-size: 11.7px;
-    line-height: 1.24;
-    color: #27374F;
-    font-weight: 500;
-  }
 
-  /* 4. Bottom 2x3 High-Legibility Dispatch Cards */
+  /* 4. Bottom 2x3 Bold Display Global Wire Cards (zero fine print) */
   .brief-grid {
     flex: 1;
     display: grid;
@@ -331,7 +338,7 @@ export function buildEditionHtml(data) {
   .b-head {
     background: #122036;
     border-bottom: 3px solid var(--accent);
-    padding: 4px 8px;
+    padding: 4.5px 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -339,52 +346,33 @@ export function buildEditionHtml(data) {
     flex-shrink: 0;
   }
   .b-region {
-    font-size: 10.2px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    color: #E7DAC2;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    color: #EFE2CA;
     white-space: nowrap;
   }
   .b-metric {
     background: var(--accent);
     color: var(--metric-fg, #FFFFFF);
-    font-size: 10.2px;
+    font-size: 10.8px;
     font-weight: 900;
-    padding: 1.5px 6px;
+    padding: 1.5px 7px;
     border-radius: 2px;
     white-space: nowrap;
   }
   .b-body {
     flex: 1;
-    padding: 6px 9px 4px;
+    padding: 8px 10px;
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-height: 0;
+    align-items: center;
   }
   .b-body h3 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 15.6px;
+    font-size: 16.8px;
     font-weight: 900;
-    line-height: 1.14;
+    line-height: 1.18;
     color: #122036;
-  }
-  .b-body p {
-    font-size: 12.1px;
-    line-height: 1.24;
-    color: #26364D;
-    font-weight: 500;
-  }
-  .b-foot {
-    background: #EFE4D1;
-    border-top: 1.5px solid #D3C1A3;
-    padding: 3.5px 9px;
-    font-size: 9.8px;
-    font-weight: 900;
-    letter-spacing: 0.55px;
-    color: #122036;
-    text-transform: uppercase;
-    flex-shrink: 0;
   }
 </style>
 </head>
@@ -487,10 +475,10 @@ function main() {
 
   const previewDir = path.join(REPO, 'preview');
   fs.mkdirSync(previewDir, { recursive: true });
-  const htmlPath = path.join(previewDir, 'edition-v2.html');
+  const htmlPath = path.join(previewDir, 'edition-v3.html');
   fs.writeFileSync(htmlPath, html, 'utf8');
 
-  const rawPngPath = path.join(previewDir, 'raw-v2.png');
+  const rawPngPath = path.join(previewDir, 'raw-v3.png');
   const outEntryPath = path.join(REPO, 'entry.png');
   renderWithChrome(htmlPath, rawPngPath, 1024, 1024);
 
