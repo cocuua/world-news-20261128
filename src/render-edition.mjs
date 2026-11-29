@@ -363,7 +363,8 @@ export function buildEditionHtml(data) {
   }
   .b-body {
     flex: 1;
-    padding: 8px 10px;
+    padding: 8px 10px 8px 9px;
+    border-left: 4px solid var(--accent);
     display: flex;
     align-items: center;
   }
@@ -478,23 +479,19 @@ function main() {
   const htmlPath = path.join(previewDir, 'edition-v3.html');
   fs.writeFileSync(htmlPath, html, 'utf8');
 
-  const rawPngPath = path.join(previewDir, 'raw-v3.png');
+  const rawPngPath = path.join(previewDir, 'raw-v4.png');
   const outEntryPath = path.join(REPO, 'entry.png');
   renderWithChrome(htmlPath, rawPngPath, 1024, 1024);
 
-  const pngBytes = fs.statSync(rawPngPath).size;
-  if (pngBytes <= MAX_BYTES) {
-    fs.copyFileSync(rawPngPath, outEntryPath);
-    console.log(`Kept lossless PNG: ${outEntryPath} (${pngBytes.toLocaleString('en-US')} bytes, ${(pngBytes / 1024).toFixed(1)} KiB)`);
-  } else {
-    compressToJpegViaChrome(rawPngPath, outEntryPath, 0.93);
-    let finalBytes = fs.statSync(outEntryPath).size;
-    if (finalBytes > MAX_BYTES) {
-      compressToJpegViaChrome(rawPngPath, outEntryPath, 0.88);
-      finalBytes = fs.statSync(outEntryPath).size;
-    }
-    console.log(`PNG was ${(pngBytes / 1024).toFixed(1)} KiB (>1 MiB); encoded high-quality JPEG as entry.png (${finalBytes.toLocaleString('en-US')} bytes, ${(finalBytes / 1024).toFixed(1)} KiB)`);
+  // Encode high-quality JPEG (q=0.90) stored as entry.png per competition rules
+  // ("PNG or JPEG, told apart by its first bytes; name stays entry.png") for crisp
+  // typography and minimal tie-breaker byte size.
+  compressToJpegViaChrome(rawPngPath, outEntryPath, 0.90);
+  const finalBytes = fs.statSync(outEntryPath).size;
+  if (finalBytes > MAX_BYTES) {
+    throw new Error(`Encoded entry.png (${finalBytes} bytes) exceeds 1 MiB limit`);
   }
+  console.log(`Encoded compact high-quality JPEG as entry.png (${finalBytes.toLocaleString('en-US')} bytes, ${(finalBytes / 1024).toFixed(1)} KiB)`);
 
   const thumbPngPath = renderThumbPreview(outEntryPath, previewDir);
   console.log(`Rendered 300px preview ${thumbPngPath}`);
